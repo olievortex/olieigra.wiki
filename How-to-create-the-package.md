@@ -1,4 +1,4 @@
-This is the process to follow to build the olieigra package.
+This is the process for building the olieigra package.
 
 # Prerequisites
 We will need the build package to perform a build.
