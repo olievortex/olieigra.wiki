@@ -148,8 +148,9 @@ Assuming we returned True from the prior parse_header callback, all the associat
             # Finish writing the record in the temporary file
             self.writer.write(f'{surface_nan},{usable_count}\n')
 
+# Implement the main program
+Now that we have defined our callbacks within the QualityAnalysis class, we can set up olieigra and begin crawling a folder.
 
-if __name__ == '__main__':
     # Constants to our source and destination folders
     SRC_PATH = 'C:/Users/oliev/Downloads'
     DST_PATH = 'C:/Users/oliev/Downloads/silver'
