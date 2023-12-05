@@ -27,7 +27,7 @@ Python is an object oriented language. The class statement tells Python we want 
             self.writer = None
 
 ## Override the start_file callback
-This is called every time olieigra discovers a file as it crawls through the directory and within zip archives. We need to decide if the file is an IGRA2 file. We want to skip the file if it has already been processed. We reset the state, open a temp file for writing, and write a header row.
+This is called every time olieigra discovers a file when it crawls through the directory and within the zip archives. We need to decide if the file is an IGRA2 file. We want to skip the file if it has already been processed. We reset the state, open a temp file for writing, and write a header row.
 
         def start_file(self, filename: str) -> bool:
             """Decide if we want to process the file. If so, reset state and start writing to a
