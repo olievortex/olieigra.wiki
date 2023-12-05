@@ -1,6 +1,6 @@
-Let's learn through an example. This code scans a folder for IGRA2 files to process. When a file is found, it aggregates some of the data and writes the output to a separate file.
+Let's learn through an example.
 
-It scans a directory and zip files for files. If an IGRA2 file is found, it performs an analysis on the data and writes a new file. Here is an excerpt of data from the final output:
+We scan a directory for zip files and IGRA2 files. If an IGRA2 file is found, it performs an analysis on the data and writes a new file. This is an excerpt of data from the final output. It summarizes every observation that was take on or after 1/1/2000. The summary includes a flag as to whether there is a surface observation free of data problems. It then counts the number of valid samples taken, with a geopotential height of 10000 meters or less. 
 
 id | effective_date | hour | has_surface | usable_count
 -- | -- | -- | -- | --
