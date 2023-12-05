@@ -1,6 +1,6 @@
 Let's learn through an example.
 
-We scan a directory for zip files and IGRA2 files. If an IGRA2 file is found, it performs an analysis on the data and writes a new file. This is an excerpt of data from the final output. It summarizes every observation that was take on or after 1/1/2000. The summary includes a flag as to whether there is a surface observation free of data problems. It then counts the number of valid samples taken, with a geopotential height of 10000 meters or less. 
+We scan a directory for zip files and IGRA2 files. If an IGRA2 file is found, it performs an analysis on the data and writes a new file. This is an excerpt of data from the final output. It summarizes every observation that was taken on or after 1/1/2000. The summary includes a flag as to whether there is a surface observation free from data problems. It then counts the number of valid samples taken, where the geopotential height of the sample was less than 10000 meters. 
 
 id | effective_date | hour | has_surface | usable_count
 -- | -- | -- | -- | --
