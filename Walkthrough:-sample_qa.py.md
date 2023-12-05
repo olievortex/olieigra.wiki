@@ -4,25 +4,28 @@ Let's learn through an example. This code scans a folder for IGRA2 files to proc
 The source code is located in the root of the repository: sample_qa.py
 
 # Import statement
-Of course we need a few modules for our processing. After using pip to install the package, it can be referenced with a simple import. See the README.md file in the repository root for instructions how to do this.
+Of course we need a few modules for our processing. After using pip to install the package, it can be referenced with a simple import. See the README.md file in the repository root for instructions on how to do this.
 
-    """CLI for performing qa analysis of Igra2 files"""
     import math
     import os
     from datetime import datetime
     import olieigra
 
+# Implement Callbacks class
+We must define our callbacks. To do this, we override the default callbacks in the olieigra.Callbacks class. Do not use the default callbacks! They do nothing.
 
-class QualityAnalysis(olieigra.Callbacks):
-    """Contain the callback states"""
+## Create a class inheriting from olieigra.Callbacks
+Python is an object oriented language. The class statement tells Python we want to inherit from the olieigra.Callbacks class. We initialize the base class using the super() command. We then set some default states.
 
-    def __init__(self, dst_path: str, min_effective_date: datetime):
-        super().__init__()
-        self.min_effective_date = min_effective_date
-        self.dst_path = dst_path
-        self.filename = ""
-        self.filtered = 0
-        self.writer = None
+    class QualityAnalysis(olieigra.Callbacks):
+        def __init__(self, dst_path: str, min_effective_date: datetime):
+            super().__init__()
+            self.min_effective_date = min_effective_date
+            self.dst_path = dst_path
+            self.filename = ""
+            self.filtered = 0
+            self.writer = None
+
 
     def start_file(self, filename: str) -> bool:
         """Decide if we want to process the file. If so, reset state and start writing to a
