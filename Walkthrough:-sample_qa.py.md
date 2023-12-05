@@ -1,5 +1,14 @@
 Let's learn through an example. This code scans a folder for IGRA2 files to process. When a file is found, it aggregates some of the data and writes the output to a separate file.
- 
+
+It scans a directory and zip files for files. If an IGRA2 file is found, it performs an analysis on the data and writes a new file. Here is an excerpt of data from the final output:
+
+id | effective_date | hour | has_surface | usable_count
+-- | -- | -- | -- | --
+USM00074646 | 1/1/2000 | 0 | 1 | 0
+USM00074646 | 1/1/2000 | 6 | 1 | 0
+USM00074646 | 1/3/2000 | 11 | 1 | 0
+USM00074646 | 1/3/2000 | 21 | 1 | 0
+
 # Source
 The source code is located in the root of the repository: sample_qa.py
 
@@ -104,37 +113,40 @@ olieigra to process the associated body records. We can implement complex busine
             # Tell olieigra to process the body associated with this header
             return True
 
-    def parse_body(self, body: list[olieigra.BodyModel]):
-        """Perform some analytics and finish writing a record"""
+## Override the parse_body callback
+Assuming we returned True from the prior parse_header callback, all the associated body records are parsed and compiled into a list. We can then process and transform the data in the list. In our example, we count "usable" records based on some business logic, and determine if there is a valid "surface" record.
 
-        # Initialize
-        usable_count = 0
-        surface_nan = 1
+        def parse_body(self, body: list[olieigra.BodyModel]):
+            """Perform some analytics and finish writing a record"""
 
-        # Iterate through each record in the body
-        for item in body:
-            # We don't care about non-pressure records
-            if item.type[0] == '3':
-                continue
+            # Initialize
+            usable_count = 0
+            surface_nan = 1
 
-            # We don't care about records higher than 10km
-            if item.gph > 10000:
-                continue
+            # Iterate through each record in the body
+            for item in body:
+                # We don't care about non-pressure records
+                if item.type[0] == '3':
+                    continue
 
-            # We don't care about records that contain a NaN value
-            if math.isnan(item.dpdp) | math.isnan(item.rh) | math.isnan(item.temp) | \
-                    math.isnan(item.wdir) | math.isnan(item.wspd) | math.isnan(item.gph):
-                continue
+                # We don't care about records higher than 10km
+                if item.gph > 10000:
+                    continue
 
-            # Flag when we find a surface record
-            if item.type == '21':
-                surface_nan = 0
+                # We don't care about records that contain a NaN value
+                if math.isnan(item.dpdp) | math.isnan(item.rh) | math.isnan(item.temp) | \
+                        math.isnan(item.wdir) | math.isnan(item.wspd) | math.isnan(item.gph):
+                    continue
 
-            # If we got here, the record is usable
-            usable_count += 1
+                # Flag when we find a surface record
+                if item.type == '21':
+                    surface_nan = 0
 
-        # Finish writing the record in the temporary file
-        self.writer.write(f'{surface_nan},{usable_count}\n')
+                # If we got here, the record is usable
+                usable_count += 1
+
+            # Finish writing the record in the temporary file
+            self.writer.write(f'{surface_nan},{usable_count}\n')
 
 
 if __name__ == '__main__':
