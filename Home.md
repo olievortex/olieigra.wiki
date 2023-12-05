@@ -1,6 +1,8 @@
 ## What is olieigra
 Olieigra is a package that allows an application to scan for and ingest IGRA2 data as a stream. This gives the calling application complete control over the transformation of the data and do so without consuming vast amounts of memory.
 
+Olieigra scans a folder for IGRA2 files. If it finds a .zip file, it will scan through it also looking for IGRA2 files. It does this without expanding the zip file.
+
 ## Walkthroughs
 [sample_qa.py](https://github.com/olievortex/olieigra/wiki/Walkthrough:-sample_qa.py)
 
