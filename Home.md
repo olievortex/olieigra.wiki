@@ -16,3 +16,4 @@ The olieigra package interacts with your application via callbacks. The followin
 **def parse_body(self, body: list[olieigra.BodyModel])**: Called when all the body records have been processed related the prior parse_header callback. The body parameter is a list of olieigra.BodyModel objects that contain all the values read from the file.
 
 ## Links
+[How to build olieigra](https://github.com/olievortex/olieigra/wiki/How-to-create-the-package)
