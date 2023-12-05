@@ -26,40 +26,42 @@ Python is an object oriented language. The class statement tells Python we want 
             self.filtered = 0
             self.writer = None
 
+## Override the start_file callback
+This is called every time olieigra discovers a file as it crawls through the directory and within zip archives. We need to decide if the file is an IGRA2 file. We want to skip the file if it has already been processed. We reset the state, open a temp file for writing, and write a header row.
 
-    def start_file(self, filename: str) -> bool:
-        """Decide if we want to process the file. If so, reset state and start writing to a
-        temporary file."""
+        def start_file(self, filename: str) -> bool:
+            """Decide if we want to process the file. If so, reset state and start writing to a
+            temporary file."""
 
-        # An IGRA2 file should end with -data.txt
-        if not filename.endswith('-data.txt'):
-            print(f'Skipping {filename}. Not sure what to do with it.')
-            return False
+            # An IGRA2 file should end with -data.txt
+            if not filename.endswith('-data.txt'):
+                print(f'Skipping {filename}. Not sure what to do with it.')
+                return False
 
-        # Set the desired destination filename
-        dst_filename = f'{self.dst_path}/{filename}'
-        dst_filename = dst_filename.replace("-data.txt", "-data-qa.csv")
+            # Set the desired destination filename
+            dst_filename = f'{self.dst_path}/{filename}'
+            dst_filename = dst_filename.replace("-data.txt", "-data-qa.csv")
 
-        # Skip this file if it has already been processed
-        if os.path.exists(dst_filename):
-            print(f'Skipping {filename}. Destination file already exists.')
-            return False
+            # Skip this file if it has already been processed
+            if os.path.exists(dst_filename):
+                print(f'Skipping {filename}. Destination file already exists.')
+                return False
 
-        # If we got here, we are going to process the file
-        print(f'Processing {filename}.')
+            # If we got here, we are going to process the file
+            print(f'Processing {filename}.')
 
-        # Write to a temp file
-        self.filename = dst_filename.replace('-data-qa.csv', '-data-qa.partial.csv')
-        self.writer = open(self.filename, 'w', encoding='UTF-8')
+            # Write to a temp file
+            self.filename = dst_filename.replace('-data-qa.csv', '-data-qa.partial.csv')
+            self.writer = open(self.filename, 'w', encoding='UTF-8')
 
-        # Reset the filtered record count
-        self.filtered = 0
+            # Reset the filtered record count
+            self.filtered = 0
 
-        # Write the header row
-        self.writer.write('id,effective_date,hour,has_surface,usable_count\n')
+            # Write the header row
+            self.writer.write('id,effective_date,hour,has_surface,usable_count\n')
 
-        # Tell olieigra to continue processing
-        return True
+            # Tell olieigra to continue processing hte file
+            return True
 
     def finish_file(self, headers: int, rows: int):
         """File processing is complete. Clean up and provide user feedback."""
