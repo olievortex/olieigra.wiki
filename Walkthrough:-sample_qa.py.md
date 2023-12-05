@@ -162,3 +162,18 @@ Now that we have defined our callbacks within the QualityAnalysis class, we can 
 
     # Crawl and process files
     crawler.crawl(SRC_PATH)
+
+We then execute the Python script and view the results. Here is a sample output:
+
+    (olieigra_test) C:\Users\oliev\source\repos\olieigra>python.exe sample_qa.py
+    Skipping desktop.ini. Not sure what to do with it.
+    Skipping igra2-data-format.txt. Not sure what to do with it.
+    Skipping igra2-list-format.txt. Not sure what to do with it.
+    Skipping igra2-station-list.txt. Not sure what to do with it.
+    Skipping silver. Not sure what to do with it.
+    Processing USM00072649-data.txt.
+     Read 26325 headers, 3571808 lines. Filtered 9224. Wrote 17101 records.
+    Processing USM00072747-data.txt.
+     Read 60989 headers, 4735604 lines. Filtered 44039. Wrote 16950 records.
+    Processing USM00074646-data.txt.
+     Read 25348 headers, 2342856 lines. Filtered 0. Wrote 25348 records.
