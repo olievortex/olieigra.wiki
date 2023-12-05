@@ -69,7 +69,7 @@ This is called every time olieigra discovers a file when it crawls through the d
             # Write the header row
             self.writer.write('id,effective_date,hour,has_surface,usable_count\n')
 
-            # Tell olieigra to continue processing hte file
+            # Tell olieigra to continue processing the file
             return True
 
 ## Override the finish_file callback
