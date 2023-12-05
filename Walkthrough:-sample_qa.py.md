@@ -63,22 +63,25 @@ This is called every time olieigra discovers a file as it crawls through the dir
             # Tell olieigra to continue processing hte file
             return True
 
-    def finish_file(self, headers: int, rows: int):
-        """File processing is complete. Clean up and provide user feedback."""
+## Override the finish_file callback
+When all the processing is complete, this callback is executed. We close the temp file, rename it, and provide some user feedback.
 
-        # Close the temporary file
-        self.writer.close()
+        def finish_file(self, headers: int, rows: int):
+            """File processing is complete. Clean up and provide user feedback."""
 
-        # Rename the temporary file
-        dst_renamed = self.filename.replace('.partial.csv', '.csv')
-        os.rename(self.filename, dst_renamed)
+            # Close the temporary file
+            self.writer.close()
 
-        # Calculate the number of records written
-        loaded = headers - self.filtered
+            # Rename the temporary file
+            dst_renamed = self.filename.replace('.partial.csv', '.csv')
+            os.rename(self.filename, dst_renamed)
 
-        # Provide feedback to the user
-        print(f" Read {headers} headers, {rows} lines. Filtered {self.filtered}. " +
-              f"Wrote {loaded} records.")
+            # Calculate the number of records written
+            loaded = headers - self.filtered
+
+            # Provide feedback to the user
+            print(f" Read {headers} headers, {rows} lines. Filtered {self.filtered}. " +
+                  f"Wrote {loaded} records.")
 
     def parse_header(self, header: olieigra.HeaderModel) -> bool:
         """Transform the header record and start writing a record"""
