@@ -93,8 +93,8 @@ When all the processing is complete, this callback is executed. We close the tem
                   f"Wrote {loaded} records.")
 
 ## Override the parse_header callback
-As olieigra parses an IGRA2 file, it calls this callback every time it encounters a header record. It is up to us to decide if we want to allow
-olieigra to process the associated body records. We can implement complex business logic based on the header record values. In our example, we want to skip records that are older than a specific date.
+Olieigra calls this callback every time it encounters a header record. The return value allows us to decide if we want to
+process the associated body records. We can implement complex business logic based on the header record values. In our example, we want to skip records that are older than a specific date.
 
         def parse_header(self, header: olieigra.HeaderModel) -> bool:
             """Transform the header record and start writing a record"""
