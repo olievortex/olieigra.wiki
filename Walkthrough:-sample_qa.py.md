@@ -83,22 +83,26 @@ When all the processing is complete, this callback is executed. We close the tem
             print(f" Read {headers} headers, {rows} lines. Filtered {self.filtered}. " +
                   f"Wrote {loaded} records.")
 
-    def parse_header(self, header: olieigra.HeaderModel) -> bool:
-        """Transform the header record and start writing a record"""
+## Override the parse_header callback
+As olieigra parses an IGRA2 file, it calls this callback every time it encounters a header record. It is up to us to decide if we want to allow
+olieigra to process the associated body records. We can implement complex business logic based on the header record values. In our example, we want to skip records that are older than a specific date.
 
-        # Combine the separate fields into a date
-        effective_date = datetime(header.year, header.month, header.day)
+        def parse_header(self, header: olieigra.HeaderModel) -> bool:
+            """Transform the header record and start writing a record"""
 
-        # Skip the record if it is too old
-        if effective_date < self.min_effective_date:
-            self.filtered += 1
-            return False
+            # Combine the separate fields into a date
+            effective_date = datetime(header.year, header.month, header.day)
 
-        # Start writing a line to the temp file
-        self.writer.write(f'{header.id},{effective_date:%Y-%m-%d},{header.hour},')
+            # Skip the record if it is too old
+            if effective_date < self.min_effective_date:
+                self.filtered += 1
+                return False
 
-        # Tell olieigra to process the body associated with this header
-        return True
+            # Start writing a line to the temp file
+            self.writer.write(f'{header.id},{effective_date:%Y-%m-%d},{header.hour},')
+
+            # Tell olieigra to process the body associated with this header
+            return True
 
     def parse_body(self, body: list[olieigra.BodyModel]):
         """Perform some analytics and finish writing a record"""
